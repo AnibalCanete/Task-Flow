@@ -1,0 +1,29 @@
+
+.card {
+  @apply rounded-xl m-4 text-gray-700 text-xs mx-4 overflow-hidden bg-white shadow-gray-300 shadow-md h-xl flex p-2 justify-between;
+}
+
+.card.completed {
+  @apply bg-green-100 text-green-800;
+}
+
+.card.completed .task-text {
+  @apply text-green-800;
+}
+
+.data-container {
+  @apply flex items-center;
+}
+
+.button {
+  @apply text-sm font-bold py-1 px-4 rounded-full;
+}
+
+.button-gray {
+  @apply hover:bg-gray-200 bg-gray-100;
+  box-shadow: 4px 5px 4px -2px rgba(72, 79, 96, 0.4), -6px -6px 12px -1px white;
+}
+
+.task-text {
+  @apply text-base ml-5 mr-10;
+}

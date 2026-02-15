@@ -1,0 +1,12 @@
+
+.link {
+  @apply flex items-center h-xl hover:bg-gray-200 w-full px-4 gap-3 block;
+}
+
+.text {
+  @apply text-sm font-semibold text-gray-900;
+}
+
+.icon {
+  @apply h-6 w-6;
+}

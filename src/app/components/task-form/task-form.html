@@ -1,1 +1,66 @@
-<p>task-form works!</p>
+
+<section>
+  <div class="card">
+    <!-- Modal/Deletion Confirmation -->
+    @if (showConfirm) {
+      <div class="modal">
+        <div class="modal-background">
+          <p class="modal-title">
+            ¿Are You Sure You Want To Delete This Task?
+          </p>
+          <div class="modal-buttons-container">
+            <!-- Button that confirms the deletion -->
+            <button class="modal-button-red" (click)="confirmDelete()">Delete</button>
+            <!-- Button that cancels deletion -->
+            <button class="modal-button-gray" (click)="cancelDelete()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    }
+    <!-- Reactive form for creating/editing tasks -->
+    <form [formGroup]="form" (ngSubmit)="createTask()" class="p-4">
+      <!-- First Field: Title -->
+      <label class="label">Title</label>
+      <!-- Validation message if the title is invalid -->
+      @if (form.controls['title'].invalid && form.controls['title'].touched) {
+        <div class="alert">
+          Title is required (min 3 chars)
+        </div>
+      }
+      <input type="text" formControlName="title" placeholder="Write The Task" class="input">
+
+      <!-- Second Field: Description -->
+      <label class="label">Description</label>
+      <!-- Validation message if the description exceeds 200 characters -->
+      @if (form.controls['description'].invalid && form.controls['description'].touched) {
+        <div class="alert">
+          Description max 200 chars
+        </div>
+      }
+      <input type="text" formControlName="description" placeholder="Write a description of the task" class="input mr-6">
+
+      <!-- Third Field: Priority -->
+      <label class="label">Priority</label>
+      <select formControlName="priority" class="input mr-6">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </form>
+
+    <!-- Action Buttons -->
+    <div class="buttons">
+      <!-- Button to create task -->
+      @if (!taskSend) {
+        <button class="button button-black" (click)="createTask()" [disabled]="form.invalid">Create</button>
+      }
+      <!-- Buttons to update or delete task -->
+      @if (taskSend) {
+        <button class="button button-black" (click)="updateTask()">Update</button>
+        <button class="button button-red" (click)="deleteTask()">Delete</button>
+      }
+      <!-- Button to cancel and return to home -->
+      <button class="button button-gray" [routerLink]="'/'">Cancel</button>
+    </div>
+  </div>
+</section>

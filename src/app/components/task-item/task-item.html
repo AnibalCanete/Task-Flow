@@ -1,1 +1,42 @@
-<p>task-item works!</p>
+
+<!--
+  Main task container
+  cursor-pointer: indicates that it is clickable
+  (click)="editTask()": clicking on the task navigates to the edit view
+  [ngClass]="{ 'completed' : task.completed }": applies 'completed' class if the task is marked as completed
+-->
+<div class="card cursor-pointer" (click)="editTask()" [ngClass]="{ 'completed': task.completed}">
+  <!-- Task data container -->
+  <div class="data-container">
+    <!-- Task title -->
+    <p class="task-text">
+      {{task.title}}
+    </p>
+    <!-- Task description, limited to 50 characters with the pipe slice -->
+    <p class="task-text">
+      {{task.description | slice:0:50 }}
+    </p>
+    <!-- Task priority -->
+    <p class="task-text">
+      {{task.priority | titlecase }}
+    </p>
+    <!-- Task creation date, formatted with the pipe date -->
+    <p class="task-text italic">
+      {{task.createdAt | date:"medium"}}
+    </p>
+
+    <!-- Task update date, formatted with the pipe date -->
+    <!--
+    <p class="task-text italic">
+      {{ task.updateAt | date:"medium" }}
+    </p>
+    -->
+
+    <!--
+      Button to toggle the task completion status
+      (click)="toggleCompleted($event)": prevents the click from propagating and changing the state
+      The button text depends on the task status
+    -->
+    <button class="button button-gray" (click)="toggleCompleted($event)">{{ task.completed ? "✔Completed" : "⏳Pending" }}</button>
+  </div>
+</div>

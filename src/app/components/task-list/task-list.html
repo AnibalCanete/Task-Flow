@@ -1,1 +1,16 @@
-<p>task-list works!</p>
+
+<!-- If there is a feedback message, it is displayed in a div -->
+@if (feedBackMessage) {
+  <div class="feedBack">
+    {{ feedBackMessage }}
+  </div>
+}
+
+<!--
+  Iterate over the to-do list using the @for syntax
+  "track task.id" helps identify each task by its ID and optimized rendering
+-->
+@for (task of tasks; track task.id) {
+  <!-- Render the <app-task-item> component for each task -->
+  <app-task-item [task]="task"></app-task-item>
+}

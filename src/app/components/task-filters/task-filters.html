@@ -1,1 +1,22 @@
-<p>task-filters works!</p>
+
+<!-- Link to show all tasks -->
+<a (click)="setFilter('all')" class="text link">
+  <img src="all.svg" alt="All Tasks" class="icon">
+  All
+</a>
+<!-- Link to show only pending tasks -->
+<a (click)="setFilter('pending')" class="text link">
+  <img src="pending.svg" alt="Task Pending" class="icon">
+  Pending
+</a>
+<!-- Link to show only completed tasks -->
+<a (click)="setFilter('completed')" class="text link">
+  <img src="completed.svg" alt="Tasks Completed" class="icon">
+  Completed
+</a>
+<!-- Link to create a new task -->
+<a [routerLink]="['/create']" class="text link">
+  <img src="new.svg" alt="New Task" class="icon">
+  New Task
+</a>
+

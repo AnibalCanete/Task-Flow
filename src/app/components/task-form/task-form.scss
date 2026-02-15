@@ -1,0 +1,64 @@
+
+.card {
+  @apply rounded-xl m-4 text-gray-700 text-xs mx-4 bg-white shadow-gray-300 shadow-md overflow-hidden;
+}
+
+.label {
+  @apply block uppercase text-xs font-bold mb-2 mt-4;
+}
+
+.input {
+  @apply w-full border rounded-xl p-2 focus:outline-none focus:bg-white focus:border-gray-500;
+  box-shadow: -4px -4px 6px -1px white, inset 2px 2px 8px -1px rgba(72, 79, 96, 0.5);
+}
+
+.button {
+  @apply text-sm font-bold py-1 px-4 rounded-full;
+}
+
+.button-black {
+  @apply text-white hover:bg-gray-800 bg-gray-700;
+  box-shadow: 5px 6px 12px 3px rgba(83, 83, 100, 0.6), -6px 4px 9px -9px rgb(0, 0, 0);
+}
+
+.button-red {
+  @apply text-red-500 border border-red-500 hover:bg-red-500 hover:text-white;
+  box-shadow: 4px 5px 4px -2px rgba(72, 79, 96, 0.4), -6px -6px 12px -1px white;
+}
+
+.button-gray {
+  @apply hover:bg-gray-200 bg-gray-100;
+  box-shadow: 4px 5px 4px -2px rgba(72, 79, 96, 0.4), -6px -6px 12px -1px white;
+}
+
+.buttons {
+  @apply bg-gradient-to-r from-gray-700 via-gray-200 to-gray-200 px-4 py-3 flex justify-between;
+}
+
+.alert {
+  @apply text-red-500 text-xs italic mb-2;
+}
+
+.modal {
+  @apply fixed inset-0 flex items-center justify-center bg-black bg-opacity-50;
+}
+
+.modal-background {
+  @apply bg-white p-6 rounded shadow-lg w-80;
+}
+
+.modal-title {
+  @apply mb-4 text-gray-800 font-semibold;
+}
+
+.modal-buttons-container {
+  @apply flex gap-2 justify-center mt-4;
+}
+
+.modal-button-red {
+  @apply bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700;
+}
+
+.modal-button-gray {
+  @apply bg-gray-300 px-4 py-2 rounded hover:bg-gray-400;
+}

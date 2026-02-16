@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TaskFilters } from './task-filters';
+import { provideRouter } from '@angular/router';
 
 describe('TaskFilters', () => {
   let component: TaskFilters;
@@ -8,7 +9,8 @@ describe('TaskFilters', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TaskFilters]
+      imports: [TaskFilters],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 

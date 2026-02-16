@@ -31,12 +31,12 @@
       {{ task.updateAt | date:"medium" }}
     </p>
     -->
-
-    <!--
-      Button to toggle the task completion status
-      (click)="toggleCompleted($event)": prevents the click from propagating and changing the state
-      The button text depends on the task status
-    -->
-    <button class="button button-gray" (click)="toggleCompleted($event)">{{ task.completed ? "✔Completed" : "⏳Pending" }}</button>
   </div>
+
+  <!--
+    Button to toggle the task completion status
+    (click)="toggleCompleted($event)": prevents the click from propagating and changing the state
+    The button text depends on the task status
+  -->
+  <button class="button button-gray" (click)="toggleCompleted($event)">{{ task.completed ? "✔Completed" : "⏳Pending" }}</button>
 </div>
